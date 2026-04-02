@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberLoad - Script Wrapper</title>
+    <style>
+        /* Cyberpunk Theme Variables */
+        :root {
+            --bg-color: #0a0a12;
+            --panel-bg: rgba(20, 20, 35, 0.8);
+            --accent-purple: #9d4edd;
+            --neon-glow: #c77dff;
+            --text-color: #e0e1dd;
+            --radius: 15px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at center, #1b1b3a 0%, #0a0a12 100%);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* Main Container */
+        .container {
+            background: var(--panel-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(157, 78, 221, 0.3);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: 0 0 20px rgba(157, 78, 221, 0.2);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+        }
+
+        h1 {
+            color: var(--neon-glow);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px var(--accent-purple);
+        }
+
+        /* UI Elements */
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1rem;
+            border-radius: var(--radius);
+            border: 2px solid var(--accent-purple);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border-radius: var(--radius);
+            border: none;
+            background: var(--accent-purple);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        button:hover {
+            background: var(--neon-glow);
+            box-shadow: 0 0 15px var(--neon-glow);
+        }
+
+        /* Output Area */
+        .output-box {
+            margin-top: 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            border-radius: var(--radius);
+            border: 1px dashed var(--accent-purple);
+            min-height: 50px;
+            word-break: break-all;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            position: relative;
+        }
+
+        .copy-btn {
+            margin-top: 10px;
+            background: transparent;
+            border: 1px solid var(--neon-glow);
+            font-size: 0.7rem;
+            width: auto;
+            padding: 5px 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Loadstringer</h1>
+        <p>Paste your raw script URL below:</p>
+        
+        <input type="text" id="scriptUrl" placeholder="https://raw.githubusercontent.com/..." />
+        
+        <button onclick="generateLoadstring()">Generate Link</button>
+
+        <div class="output-box" id="output">
+            Your loadstring will appear here...
+        </div>
+        
+        <button class="copy-btn" id="copyBtn" style="display:none;" onclick="copyToClipboard()">Copy to Clipboard</button>
+    </div>
+
+    <script>
+        function generateLoadstring() {
+            const urlInput = document.getElementById('scriptUrl').value;
+            const outputDiv = document.getElementById('output');
+            const copyBtn = document.getElementById('copyBtn');
+
+            if (urlInput.trim() === "") {
+                outputDiv.innerText = "Please enter a valid URL!";
+                return;
+            }
+
+            // The Logic: Wrapping the URL in the loadstring template
+            const formattedResult = `loadstring(game:HttpGet("${urlInput}"))()`;
+            
+            outputDiv.innerText = formattedResult;
+            copyBtn.style.display = "inline-block";
+        }
+
+        function copyToClipboard() {
+            const text = document.getElementById('output').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Copied to clipboard!");
+            });
+        }
+    </script>
+
+</body>
+</html>
+
